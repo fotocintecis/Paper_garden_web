@@ -1,0 +1,201 @@
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fff;
+  color: #000;
+  padding: 1rem 2rem;
+  border-bottom: none;
+  box-shadow: none;
+  position: relative;
+}
+
+/* Logo y nombre */
+.logo-contenedor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo-img {
+  height: 100px;
+  width: auto;
+}
+
+.marca {
+  font-family: 'Cinzel', serif;
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #000;
+}
+
+/* Menú centrado */
+.menu-centro {
+  display: flex;
+  gap: 5rem;
+}
+
+.menu-centro a {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  color: #000;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.menu-centro a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #000;
+  transition: width 0.3s ease;
+}
+
+.menu-centro a:hover::after {
+  width: 100%;
+}
+
+/* Iconos a la derecha */
+.iconos-derecha {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.icono {
+  width: 40px;
+  height: 40px;
+  filter: grayscale(100%);
+  transition: filter 0.3s, transform 0.2s;
+}
+
+.icono:hover {
+  filter: grayscale(0%);
+  transform: scale(1.1);
+}
+
+/* Ícono hamburguesa */
+.menu-toggle {
+  display: none;
+  font-size: 2.5rem;
+  cursor: pointer;
+  color: #000;
+}
+
+/* Menú móvil */
+.menu-movil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #fff;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: max-height 0.4s ease, opacity 0.4s ease;
+}
+
+.menu-movil.mostrar {
+  max-height: 500px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.menu-movil a {
+  font-family: 'Cinzel', serif;
+  text-decoration: none;
+  color: #000;
+  padding: 0.8rem;
+  font-size: 1.2rem;
+  width: 100%;
+  text-align: center;
+  border-top: 1px solid #eee;
+
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  animation: none;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+
+.menu-movil.mostrar a {
+  animation: fadeInSlide 0.4s forwards;
+}
+
+
+.menu-movil.mostrar a:nth-child(1) { animation-delay: 0.1s; }
+.menu-movil.mostrar a:nth-child(2) { animation-delay: 0.2s; }
+.menu-movil.mostrar a:nth-child(3) { animation-delay: 0.3s; }
+
+.iconos-movil {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: none;
+}
+
+.menu-movil.mostrar .iconos-movil {
+  animation: fadeInSlide 0.4s forwards;
+  animation-delay: 0.4s;
+}
+
+.iconos-movil img {
+  width: 32px;
+  height: 32px;
+  filter: grayscale(100%);
+  transition: filter 0.3s ease, transform 0.2s ease;
+}
+
+.iconos-movil img:hover {
+  filter: grayscale(0%);
+  transform: scale(1.1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .menu-centro,
+  .iconos-derecha {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .cabecera {
+    position: relative;
+  }
+}
+
+.menu-movil a:hover {
+  background-color: rgba(0, 0, 0, 0.03);
+  transform: scale(1.02);
+}
+
+
+@keyframes fadeInSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

@@ -1,0 +1,256 @@
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fff;
+  color: #000;
+  padding: 1rem 2rem;
+  border-bottom: none;
+  box-shadow: none;
+}
+
+/* Logo y nombre */
+.logo-contenedor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none; 
+}
+
+.logo-img {
+  height: 100px;
+  width: auto;
+}
+
+.marca {
+  font-family: 'Cinzel', serif;
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #000;
+}
+
+/* Menú centrado */
+.menu-centro {
+  display: flex;
+  gap: 5rem; /* más separación entre botones */
+}
+
+.menu-centro a {
+  text-decoration: none;
+  color: #000;
+  font-family: "Microsoft Sans Serif", sans-serif;
+  font-size: 2rem; /* ⬆️ Aumenta el tamaño de letra */
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.menu-centro a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #000;
+  transition: width 0.3s ease;
+}
+
+.menu-centro a:hover::after {
+  width: 100%;
+}
+
+.menu-centro a:hover::after {
+  width: 100%;
+}
+
+/* Iconos a la derecha */
+.iconos-derecha {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.icono {
+  width: 40px;    /* antes era 20px */
+  height: 40px;
+  filter: grayscale(100%);
+  transition: filter 0.3s, transform 0.2s;
+}
+
+.icono:hover {
+  filter: grayscale(0%);
+  transform: scale(1.1);
+}
+
+
+/* Producto destacado más pequeño y alineado a la izquierda */
+.contenido {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 3rem 2rem;
+  position: relative;
+  z-index: 1;
+  height: 300px; /* mantiene tamaño fijo */
+  overflow: hidden; /* evita que lo animado estire la página */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-image: url("FONDO.png"); /* <-- reemplaza con el nombre de tu imagen */
+  background-size: cover;             /* cubre toda la pantalla */
+  background-position: center center; /* centrado */
+  background-repeat: no-repeat;       /* no se repite */
+  background-attachment: fixed;       /* opcional: efecto paralaje */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* Contenido principal */
+.contenido {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100vh;
+  padding: 2rem 5vw;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Texto animado de fondo que cruza de extremo a extremo */
+.fondo-animado {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 400vw; /* muy ancho para cubrir y deslizar por completo */
+  white-space: nowrap;
+  font-size: 8rem; /* más grande */
+  font-weight: bold;
+  font-family: 'Cinzel', serif;
+  color: rgb(0, 0, 0); /* tenue pero visible */
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  transform: translateY(-50%);
+  animation: moverTexto 25s linear infinite;
+}
+
+@keyframes moverTexto {
+  0% {
+    transform: translateX(0) translateY(-50%);
+  }
+  100% {
+    transform: translateX(-200vw) translateY(-50%);
+  }
+}
+
+/* Producto destacado más grande (casi duplicado) */
+.producto-destacado {
+  max-width: 600px;
+  width: 100%;
+  z-index: 1;
+  text-align: center;
+}
+
+.imagen-producto {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  border: 5px solid rgb(0, 0, 0);
+}
+
+.nombre-producto {
+  margin-top: 1rem;
+  font-size: 1.5rem;
+  font-family: 'Cinzel', serif;
+  color: #000;
+}
+
+.precio-producto {
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.footer {
+  background-color: #fff;
+  padding: 2rem 1rem 1rem;
+  border-top: 1px solid #eee;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+}
+
+/* Botón volver arriba */
+.volver-arriba {
+  margin-bottom: 1rem;
+}
+
+.volver-arriba a {
+  font-size: 0.9rem;
+  color: #444;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.volver-arriba a:hover {
+  text-decoration: underline;
+}
+
+/* Sección con logo, Instagram y nombre */
+.footer-superior {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.footer-logo-pg {
+  height: 40px;
+  width: auto;
+  opacity: 0.9;
+}
+
+.footer-instagram {
+  height: 24px;
+  width: 24px;
+  filter: grayscale(100%);
+  transition: filter 0.3s;
+}
+
+.footer-instagram:hover {
+  filter: grayscale(0%);
+}
+
+.footer-nombre {
+  font-size: 1.2rem;
+  color: #111;
+  margin: 0;
+}
+
+/* Línea final con VARTS */
+.footer-contenido {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.footer-texto {
+  font-size: 1rem;
+  color: #222;
+  margin: 0;
+}
+
+.footer-logo {
+  height: 20px;
+  width: auto;
+  opacity: 0.85;
+}

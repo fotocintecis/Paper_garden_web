@@ -1,0 +1,40 @@
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-image: url("../Assets/FONDO.png"); /* ajusta si tu imagen está fuera de /css */
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.fondo-animado {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 400vw;
+  white-space: nowrap;
+  font-size: 8rem;
+  font-weight: bold;
+  font-family: 'Cinzel', serif;
+  color: rgb(0, 0, 0);
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  transform: translateY(-50%);
+  animation: moverTexto 25s linear infinite;
+}
+
+@keyframes moverTexto {
+  0% {
+    transform: translateX(0) translateY(-50%);
+  }
+  100% {
+    transform: translateX(-200vw) translateY(-50%);
+  }
+}
