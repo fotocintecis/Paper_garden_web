@@ -1,5 +1,5 @@
 
-function toggleMenu() {
+function toggleFiltro() {
   const filtro = document.querySelector(".filtro-categorias");
   filtro.classList.toggle("abierto");
 }

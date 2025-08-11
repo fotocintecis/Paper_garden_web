@@ -67,10 +67,10 @@
   <main class="catalogo">
     <h1 class="titulo-catalogo">Catálogo de productos</h1>
 
-    <!-- MENÚ DE FILTRO -->
+<!-- MENÚ DE FILTRO -->
 <div class="contenedor-filtro">
   <div class="filtro-categorias">
-    <button class="filtro-toggle" onclick="toggleMenu()">
+    <button class="filtro-toggle" onclick="toggleFiltro()">
       <span id="filtro-label">Todos</span>
       <span class="flechita">▶</span>
     </button>
@@ -186,53 +186,32 @@
     </div>
   </footer>
 
-  <!-- SCRIPT DE FILTRADO -->
+  <!-- SCRIPTS DE MENÚ Y FILTRO -->
   <script>
     function toggleMenu() {
-      const menu = document.getElementById('opcionesFiltro');
-      const visible = menu.style.display === 'block';
-      menu.style.display = visible ? 'none' : 'block';
+      document.getElementById('menuMovil').classList.toggle('mostrar');
     }
 
-    function filtrarCategoria(categoria) {
+    function toggleFiltro() {
+      const filtro = document.querySelector('.filtro-categorias');
+      filtro.classList.toggle('abierto');
+    }
+
+    function filtrar(categoria) {
       const productos = document.querySelectorAll('.producto');
+      document.getElementById('filtro-label').textContent = capitalize(categoria);
+      document.querySelector('.filtro-categorias').classList.remove('abierto');
+
       productos.forEach(prod => {
         const cat = prod.getAttribute('data-categoria');
-        prod.style.display = (categoria === 'todos' || categoria === cat) ? 'block' : 'none';
+        prod.style.display = (categoria === 'todos' || cat === categoria) ? 'block' : 'none';
       });
-      document.getElementById('opcionesFiltro').style.display = 'none';
     }
 
-    document.addEventListener('click', function (e) {
-      const menu = document.getElementById('opcionesFiltro');
-      const boton = document.querySelector('.boton-filtro');
-      if (!menu.contains(e.target) && !boton.contains(e.target)) {
-        menu.style.display = 'none';
-      }
-    });
+    function capitalize(text) {
+      return text.charAt(0).toUpperCase() + text.slice(1);
+    }
   </script>
-
-  <script>
-function toggleMenu() {
-  const filtro = document.querySelector(".filtro-categorias");
-  filtro.classList.toggle("abierto");
-}
-
-function filtrar(categoria) {
-  const productos = document.querySelectorAll(".producto");
-  document.getElementById("filtro-label").textContent = capitalize(categoria);
-  document.querySelector(".filtro-categorias").classList.remove("abierto");
-
-  productos.forEach(prod => {
-    const cat = prod.getAttribute("data-categoria");
-    prod.style.display = (categoria === "todos" || cat === categoria) ? "block" : "none";
-  });
-}
-
-function capitalize(text) {
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
-</script>
 
 
 </body>
